@@ -1,0 +1,62 @@
+erDiagram
+    users ||--o{ attendance_records : "has"
+    attendance_records ||--o{ break_records : "has"
+    users ||--o{ attendance_correction_requests : "submits"
+    users o|--o{ attendance_correction_requests : "reviews"
+    attendance_records ||--o{ attendance_correction_requests : "receives"
+    attendance_correction_requests ||--o{ attendance_correction_request_breaks : "has"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        timestamp email_verified_at
+        string password
+        string role
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    attendance_records {
+        bigint id PK
+        bigint user_id FK
+        date date_in
+        date date_out
+        time clock_in
+        time clock_out
+        text comment
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    break_records {
+        bigint id PK
+        bigint attendance_record_id FK
+        time break_start
+        time break_end
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    attendance_correction_requests {
+        bigint id PK
+        bigint attendance_record_id FK
+        bigint user_id FK
+        bigint reviewer_id FK
+        time requested_clock_in
+        time requested_clock_out
+        text requested_comment
+        string status
+        timestamp reviewed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    attendance_correction_request_breaks {
+        bigint id PK
+        bigint correction_request_id FK
+        time break_start
+        time break_end
+        timestamp created_at
+        timestamp updated_at
+    }
